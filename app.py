@@ -51,4 +51,3 @@ html_content = load_dashboard()
 
 # Render inside an iframe using components.html
 components.html(html_content, height=900, scrolling=True)
-
