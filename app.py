@@ -1,5 +1,6 @@
 import streamlit as st
 import streamlit.components.v1 as components
+from pathlib import Path
 
 # ── Page Config ──────────────────────────────────────────────
 st.set_page_config(
@@ -37,13 +38,17 @@ st.markdown(
 )
 
 # ── Load and render the HTML dashboard ───────────────────────
+# Resolve path relative to this script's location (works on Community Cloud)
+SCRIPT_DIR = Path(__file__).parent.resolve()
+
 @st.cache_data
 def load_dashboard():
-    with open("MF_NAVigator.html", "r", encoding="utf-8") as f:
+    html_path = SCRIPT_DIR / "MF_NAVigator.html"
+    with open(html_path, "r", encoding="utf-8") as f:
         return f.read()
 
 html_content = load_dashboard()
 
 # Render inside an iframe using components.html
-# Set height to viewport height (adjust if needed)
 components.html(html_content, height=900, scrolling=True)
+
